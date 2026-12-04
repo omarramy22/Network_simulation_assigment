@@ -18,4 +18,4 @@ TOTAL txPackets=69525 rxPackets=69525 txBytes=70724172 rxBytes=70724172 lost=0
 
 BytesReceived = 67108864 (expected 67108864 = 64 MiB)
 Transfer completed at t = 19.877 s
-wall 2.33s
+wall 2.43s

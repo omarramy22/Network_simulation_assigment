@@ -13,4 +13,4 @@
 6.000000 s  A client sent     3000 bytes
 6.001298 s  B server received 3000 bytes
 6.002544 s  A client received echo 3000 bytes
-wall 0.96s
+wall 0.79s

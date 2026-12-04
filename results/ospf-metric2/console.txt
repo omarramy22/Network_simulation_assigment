@@ -70,4 +70,4 @@ SUMMARY avg delay=22.842 ms, goodput=23.503 Mbps
 
 BytesReceived = 314572800 (expected 314572800 = 300 MiB)
 Path cost: fast = 4 x 2 = 8, slow = 3 x 9 = 27
-wall 12.95s
+wall 12.76s

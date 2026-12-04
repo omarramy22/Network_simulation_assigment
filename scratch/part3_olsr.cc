@@ -87,10 +87,6 @@ main(int argc, char* argv[])
     uint64_t maxBytes = uint64_t(maxMiB) * 1024 * 1024;
 
     Config::SetDefault("ns3::TcpSocket::SegmentSize", UintegerValue(1448));
-    // OLSR needs >10 s to learn the LAN routes (HNA), so the SYNs sent at 1.2 s are lost. With the
-    // default 3 s SYN timeout and exponential backoff the handshake would only succeed at ~46 s,
-    // after the first failure; a 1 s initial SYN timeout lets the transfer start once OLSR converges.
-    Config::SetDefault("ns3::TcpSocket::ConnTimeout", TimeValue(Seconds(1)));
 
     NodeContainer r; // R1..R5 = Get(0..4)
     r.Create(5);
@@ -100,7 +96,12 @@ main(int argc, char* argv[])
     Ptr<Node> swB = CreateObject<Node>();
 
     // Routers: OLSR (priority 10) on top of a static table that stays empty. Hosts: plain stack.
+    // Faster OLSR timers (defaults: Hello 2 s, TC 5 s, HNA 5 s) so the LAN routes exist before the
+    // first TCP SYN retry (4.2 s); TCP itself stays at its defaults.
     OlsrHelper olsrH;
+    olsrH.Set("HelloInterval", TimeValue(Seconds(0.5)));
+    olsrH.Set("TcInterval", TimeValue(Seconds(1)));
+    olsrH.Set("HnaInterval", TimeValue(Seconds(1)));
     Ipv4StaticRoutingHelper staticH;
     Ipv4ListRoutingHelper list;
     list.Add(staticH, 0);

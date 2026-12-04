@@ -53,17 +53,18 @@ forward:  A -> R1 -> R3 -> R5 -> R6 -> B        return: B -> R6 -> R4 -> R2 -> R
 - Routers run OLSR (priority 10); no routes are installed manually. The LANs are announced with OLSR
   HNA entries (configuration, not route installation) and the LAN interfaces are excluded from OLSR.
   Hosts use static default routes.
-- Deviation to note: `ns3::TcpSocket::ConnTimeout` is set to 1 s. OLSR needs >10 s to learn the LAN
-  routes; with the default 3 s SYN timeout and exponential backoff the handshake only succeeded at
-  46 s (see `olsr-baseline` before this change), i.e. after the first failure, which would make the
-  experiment meaningless.
-- Baseline: transfer starts ~16.2 s. Failure of R2-R4 at 20 s: stalls ~20-28 s (OLSR timeouts must
-  expire before the 3-hop path R1-R3-R5-R4 is chosen; TCP backoff adds delay), then resumes on the
-  fallback at ~4.8 MB / 2 s = 19.3 Mbps (the 20 Mbps link rate). Restore at 32 s: path 1 returns after
-  OLSR learns the link again. R1-R2 fails at 50 s: stall ~52-58 s, resumes via R3-R5; restore 62 s.
-  Final: BytesReceived = 188743680 (180 MiB), full file received; routing snapshots in `olsr-routes.txt`.
-- `--fail1=24`: the first failure now hits a transfer that has been running 6 s longer, the stall is
-  similar in length; totals/loss are nearly identical (171 vs 170 lost packets). See the two consoles.
+- OLSR timers are shortened (Hello 0.5 s, TC 1 s, HNA 1 s instead of 2/5/5 s) so the LAN routes exist
+  so routes exist early; the handshake still succeeds only at the 10.2 s retry (the
+  SYNs at 1.2 s and 4.2 s are lost while OLSR converges). TCP itself uses its defaults. With the default
+  OLSR timers the handshake only succeeded at 46 s, after the first failure.
+- Baseline: transfer starts ~10.2 s and runs at ~19.3 Mbps (the 20 Mbps core). R2-R4 fails at 20 s:
+  progress drops to ~0 for 2 s (22 s sample +1448 B) and is partial in the next (24 s), then the
+  3-hop path R1-R3-R5-R4 carries the transfer at full rate from 26 s. Restore at 32 s: no visible dip
+  (the fallback path already runs at link rate). R1-R2 fails at 50 s: ~3 s stall (52 s sample +14 KB),
+  resumes via R3-R5 at 54-56 s; restore at 62 s. Transfer ends ~98 s, BytesReceived = 188743680
+  (180 MiB), full file received; routing snapshots in `olsr-routes.txt`, 166 lost packets (TCP retransmitted).
+- `--fail1=24`: the transfer has run 4 s longer when the first failure hits; one fully stalled 2 s
+  sample (26 s), same recovery, same end time and nearly identical loss (167 vs 166).
 
 ## (c) OSPF-like (`q4_ospf_failure`)
 Ipv4GlobalRouting with per-interface metrics (not real OSPF); routes are recomputed with
