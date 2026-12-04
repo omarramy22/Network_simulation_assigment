@@ -1,0 +1,19 @@
+PING 10.44.7.20 - 96 bytes of data; 124 bytes including ICMP and IPv4 headers.
+104 bytes from 10.44.7.20: icmp_seq=0 ttl=64 time=14.208 ms
+104 bytes from 10.44.7.20: icmp_seq=1 ttl=64 time=0.089 ms
+104 bytes from 10.44.7.20: icmp_seq=2 ttl=64 time=0.089 ms
+104 bytes from 10.44.7.20: icmp_seq=3 ttl=64 time=0.089 ms
+104 bytes from 10.44.7.20: icmp_seq=4 ttl=64 time=0.089 ms
+104 bytes from 10.44.7.20: icmp_seq=5 ttl=64 time=0.089 ms
+104 bytes from 10.44.7.20: icmp_seq=6 ttl=64 time=0.089 ms
+104 bytes from 10.44.7.20: icmp_seq=7 ttl=64 time=0.089 ms
+104 bytes from 10.44.7.20: icmp_seq=8 ttl=64 time=0.089 ms
+104 bytes from 10.44.7.20: icmp_seq=9 ttl=64 time=0.089 ms
+104 bytes from 10.44.7.20: icmp_seq=10 ttl=64 time=0.089 ms
+104 bytes from 10.44.7.20: icmp_seq=11 ttl=64 time=0.089 ms
+104 bytes from 10.44.7.20: icmp_seq=12 ttl=64 time=0.089 ms
+
+--- 10.44.7.20 ping statistics ---
+13 packets transmitted, 13 received, 0% packet loss, time 10000ms
+rtt min/avg/max/mdev = 0/1.077/14/3.883 ms
+wall 0.02s
