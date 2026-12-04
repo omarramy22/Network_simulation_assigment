@@ -1,0 +1,73 @@
+t=   2.0 s  received=   1921496 B  (+1921496 B in last 2 s)
+t=   4.0 s  received=   8139208 B  (+6217712 B in last 2 s)
+t=   6.0 s  received=  14380088 B  (+6240880 B in last 2 s)
+t=   8.0 s  received=  20615176 B  (+6235088 B in last 2 s)
+t=  10.0 s  received=  26873432 B  (+6258256 B in last 2 s)
+t=  12.0 s  received=  33138928 B  (+6265496 B in last 2 s)
+t=  14.0 s  received=  39404424 B  (+6265496 B in last 2 s)
+t=  16.0 s  received=  45662680 B  (+6258256 B in last 2 s)
+*** t=18.0 s  link R3-R5 FAILS -> Ipv4GlobalRoutingHelper::RecomputeRoutingTables() ***
+t=  18.0 s  received=  51933968 B  (+6271288 B in last 2 s)
+t=  20.0 s  received=  56664584 B  (+4730616 B in last 2 s)
+t=  22.0 s  received=  61484976 B  (+4820392 B in last 2 s)
+t=  24.0 s  received=  66305368 B  (+4820392 B in last 2 s)
+t=  26.0 s  received=  71125760 B  (+4820392 B in last 2 s)
+t=  28.0 s  received=  75946152 B  (+4820392 B in last 2 s)
+t=  30.0 s  received=  80766544 B  (+4820392 B in last 2 s)
+t=  32.0 s  received=  85585488 B  (+4818944 B in last 2 s)
+t=  34.0 s  received=  90405880 B  (+4820392 B in last 2 s)
+t=  36.0 s  received=  95226272 B  (+4820392 B in last 2 s)
+t=  38.0 s  received= 100046664 B  (+4820392 B in last 2 s)
+t=  40.0 s  received= 104867056 B  (+4820392 B in last 2 s)
+t=  42.0 s  received= 109687448 B  (+4820392 B in last 2 s)
+*** t=43.0 s  link R3-R5 RESTORED -> Ipv4GlobalRoutingHelper::RecomputeRoutingTables() ***
+t=  44.0 s  received= 114538248 B  (+4850800 B in last 2 s)
+t=  46.0 s  received= 120519936 B  (+5981688 B in last 2 s)
+t=  48.0 s  received= 126749232 B  (+6229296 B in last 2 s)
+t=  50.0 s  received= 132968392 B  (+6219160 B in last 2 s)
+t=  52.0 s  received= 139196240 B  (+6227848 B in last 2 s)
+t=  54.0 s  received= 145393680 B  (+6197440 B in last 2 s)
+t=  56.0 s  received= 151627320 B  (+6233640 B in last 2 s)
+t=  58.0 s  received= 157855168 B  (+6227848 B in last 2 s)
+t=  60.0 s  received= 164069984 B  (+6214816 B in last 2 s)
+t=  62.0 s  received= 170290592 B  (+6220608 B in last 2 s)
+t=  64.0 s  received= 176480792 B  (+6190200 B in last 2 s)
+t=  66.0 s  received= 182723120 B  (+6242328 B in last 2 s)
+t=  68.0 s  received= 188971240 B  (+6248120 B in last 2 s)
+t=  70.0 s  received= 195167232 B  (+6195992 B in last 2 s)
+t=  72.0 s  received= 201393632 B  (+6226400 B in last 2 s)
+t=  74.0 s  received= 207621480 B  (+6227848 B in last 2 s)
+t=  76.0 s  received= 213850776 B  (+6229296 B in last 2 s)
+t=  78.0 s  received= 220088760 B  (+6237984 B in last 2 s)
+t=  80.0 s  received= 226297784 B  (+6209024 B in last 2 s)
+t=  82.0 s  received= 232519840 B  (+6222056 B in last 2 s)
+t=  84.0 s  received= 238739000 B  (+6219160 B in last 2 s)
+t=  86.0 s  received= 244961056 B  (+6222056 B in last 2 s)
+t=  88.0 s  received= 251193248 B  (+6232192 B in last 2 s)
+t=  90.0 s  received= 257454400 B  (+6261152 B in last 2 s)
+t=  92.0 s  received= 263719896 B  (+6265496 B in last 2 s)
+t=  94.0 s  received= 269989736 B  (+6269840 B in last 2 s)
+t=  96.0 s  received= 276252336 B  (+6262600 B in last 2 s)
+t=  98.0 s  received= 282510592 B  (+6258256 B in last 2 s)
+t= 100.0 s  received= 288777536 B  (+6266944 B in last 2 s)
+t= 102.0 s  received= 295048824 B  (+6271288 B in last 2 s)
+t= 104.0 s  received= 301311424 B  (+6262600 B in last 2 s)
+t= 106.0 s  received= 307575472 B  (+6264048 B in last 2 s)
+t= 108.0 s  received= 313838072 B  (+6262600 B in last 2 s)
+t= 110.0 s  received= 314572800 B  (+734728 B in last 2 s)
+t= 112.0 s  received= 314572800 B  (+0 B in last 2 s)
+t= 114.0 s  received= 314572800 B  (+0 B in last 2 s)
+
+=== FlowMonitor ===
+Flow 1 10.54.1.2:49153 -> 10.54.7.2:9
+  txPackets=217358 rxPackets=217345 txBytes=326031804 rxBytes=326012304
+  throughput=24.357 Mbps meanDelay=24.636 ms loss=0.006 %
+Flow 2 10.54.7.2:9 -> 10.54.1.2:49153
+  txPackets=108811 rxPackets=108806 txBytes=5659704 rxBytes=5659444
+  throughput=0.423 Mbps meanDelay=19.259 ms loss=0.005 %
+TOTAL txPackets=326169 rxPackets=326151 txBytes=331691508 rxBytes=331671748 lost=18 (0.006 %)
+SUMMARY avg delay=22.842 ms, goodput=23.503 Mbps
+
+BytesReceived = 314572800 (expected 314572800 = 300 MiB)
+Path cost: fast = 4 x 2 = 8, slow = 3 x 9 = 27
+wall 12.95s
