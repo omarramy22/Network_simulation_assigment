@@ -1,10 +1,6 @@
-# CSCE 3312 - Network Simulation Assignment (ns-3.42)
+# CSCE 3312 Network Simulation Assignment (ns-3.42)
 
-Environment: ns-3.42 (same release as `ns-3-manual.pdf`), Ubuntu 26.04 on WSL2, g++ 15.2, Release build.
-All outputs referenced below are in `results/`. `run_all.sh` regenerates all of them.
-
-Build/run (ns-3.42's `./ns3` wrapper does not start on Python 3.14, so cmake/ninja were used directly;
-with an older Python `./ns3 run "scratch/<name> <args>"` is equivalent):
+Everything here was built and run on ns-3.42, the release the course manual describes, inside Ubuntu 26.04 on WSL2 with g++ 15.2 and a Release build. Every output file mentioned below sits in `results/`, and `run_all.sh` regenerates the lot. The `./ns3` wrapper in 3.42 crashes on Python 3.14, so the build went through cmake and ninja directly. On an older Python, `./ns3 run "scratch/<name> <args>"` does the same job.
 
 ```
 cmake -G Ninja .. -DCMAKE_BUILD_TYPE=release -DNS3_EXAMPLES=OFF -DNS3_TESTS=OFF
@@ -21,96 +17,64 @@ LD_LIBRARY_PATH=build/lib build/scratch/ns3.42-<name> <args>
 | (d) ARP/fragmentation | `scratch/finalquestion.cc` | `--size=3000`, `--size=600` (`fq-3000`, `fq-600`) |
 
 ## Screenshots
-All terminal screenshots are in `screenshots/` (ping 72/96 with the Ping log, (a) 64/48 MiB, (b) baseline and
-`--fail1=24`, (c) metric 2 and 8, (d) 3000/600 B). The ping screenshots without log lines are in
-`results/lan-ping-72|96/screenshot.png`.
+
+Terminal screenshots live in `screenshots/`: ping at 72 and 96 bytes with the Ping log lines, (a) at 64 and 48 MiB, (b) baseline and `--fail1=24`, (c) at metric 2 and 8, and (d) at 3000 and 600 bytes. Plain ping screenshots without log lines are in `results/lan-ping-72` and `results/lan-ping-96`.
 
 ## Ping LAN
-Terminal screenshots: `results/lan-ping-72/screenshot.png`, `results/lan-ping-96/screenshot.png` (`demo.sh lan-ping --payload=<n> --stop=11` reproduces them). The Ping log component output (needs ns-3 built with `-DNS3_LOG=ON`; the Release build compiles logging out) is in `console-with-log.txt` in each folder, made with `ns3.42-lan-ping-default`; it timestamps each request and echo reply (first: sent 1.000000 s, reply 1.014198 s; later: 0.00008 s).
-RTT of the first ping is 14.198 ms (72 B) / 14.208 ms (96 B); every later ping is 0.08 ms / 0.089 ms.
-The first request triggers ARP in both directions (`lan-ping-72/lan-ping-0-0.pcap`: request/reply at
-t=1.006 s, then n1 ARPs for n0 at 1.014 s before it can answer), so the first RTT is dominated by ARP
-resolution. Later RTTs are pure serialization + propagation: the packet crosses two 80 Mbps links, so
-2 x 2 x (100 B x 8 / 80 Mbps = 10 us + 8 us delay) ~ 72 us (+ headers/Ethernet framing) = 0.08 ms.
-Going to 96 B adds 24 B x 8 / 80 Mbps x 4 = 9.6 us: RTT rises from 0.080 to 0.089 ms; the ARP penalty is unchanged.
+
+The first ping takes 14.198 ms with a 72-byte payload and 14.208 ms with 96. Every later ping takes 0.08 ms and 0.089 ms. ARP explains the gap. In the 72-byte capture (`results/lan-ping-72/lan-ping-0-0.pcap`) n0 sends its ARP request at 1.006 s and gets an answer within microseconds, but the echo reply is held up as well, because n1 has to ARP for n0 before it can respond, and that exchange starts at 1.014 s. Once both caches are filled the RTT is serialization plus propagation and nothing else. A packet crosses two 80 Mbps links, so one direction costs 2 x (10 us to clock 100 bytes onto the wire + 8 us of delay) = 36 us, and the round trip lands near 72 us plus a little framing, which the simulator prints as 0.08 ms. Going to 96 bytes adds 24 x 8 / 80 Mbps = 2.4 us per crossing, so 9.6 us over four, and the RTT moves from 0.080 to 0.089 ms. The ARP delay stays put.
+
+The Ping log component needs a build with logging (`-DNS3_LOG=ON`) because the Release build compiles it out. `console-with-log.txt` in each result folder comes from `ns3.42-lan-ping-default` and timestamps every request and reply. The first ping goes out at 1.000000 s and returns at 1.014198 s, and later replies arrive 80 us after their requests. `demo.sh lan-ping --payload=<n> --stop=11` reproduces the plain run.
 
 ## (a) Static routing (`q2c`)
-- 64 MiB: BytesReceived = 67108864, completed at 19.88 s, 0 loss, ~29.7 Mbps (bottleneck 30 Mbps).
-- 48 MiB: BytesReceived = 50331648, completed at 15.24 s, 0 loss, ~29.7 Mbps.
-  Same throughput, completion time scales with file size (48/64 x 19.9 s ~ 15.2 s).
-- Forward data flows R1->R3->R5->R6, ACKs R6->R4->R2->R1 (per-link counters in `console.txt`; the
-  R1->R2, R3->R1 ... reverse directions carry no data). They differ because routes are per-destination:
-  Host B's address is routed along the R1-R3-R5-R6 chain, Host A's along R6-R4-R2-R1, exactly as the
-  static-route table prescribes; IP forwarding does not require symmetric paths.
-- FlowMonitor loss is 0 here, so the full transfer completed (it only reports loss for packets still in
-  flight at stop time, and there are none).
-- Topology (editable draw.io file: `q2c-topology.drawio`, open in diagrams.net and export PNG):
+
+Both transfers finish with zero loss. The 64 MiB file arrives in full (BytesReceived = 67108864) at 19.88 s and the 48 MiB file (50331648) at 15.24 s, each at about 29.7 Mbps because the 30 Mbps core links are the bottleneck. Counted from the 1.2 s start, the transfers take 18.7 s and 14.0 s, a 4 to 3 ratio that matches the file sizes.
+
+The per-link counters in `console.txt` show the data crossing R1->R3, R3->R5 and R5->R6 (46349 packets on each in the 64 MiB run), while the ACKs cross R6->R4, R4->R2 and R2->R1 (23176 on each). The two directions differ because every router forwards on the destination address alone. Host B's subnet is reached through the R1-R3-R5-R6 chain and Host A's through R6-R4-R2-R1, exactly as the static route table says. IP never asks the return path to mirror the forward one. FlowMonitor reports 0% loss on both flows. Nothing was dropped.
+
+`q2c-topology.drawio` draws the labelled topology (open it in diagrams.net and export a PNG). A text version:
 
 ```
 LAN A 10.22.1.0/24 (CSMA 80 Mbps, 8 us)            LAN B 10.22.6.0/24 (CSMA 80 Mbps, 8 us)
 HostA .2 - SwA - R1 .1                                  R6 .1 - SwB - HostB .2
   R1-R2 10.22.12.0/30   R1-R3 10.22.13.0/30   R2-R3 10.22.23.0/30   R2-R4 10.22.24.0/30
   R3-R5 10.22.35.0/30   R4-R5 10.22.45.0/30   R4-R6 10.22.46.0/30   R5-R6 10.22.56.0/30
-  all core links PointToPoint 30 Mbps, 4 ms; .1 = lower-numbered router
+  all core links PointToPoint 30 Mbps, 4 ms, .1 = lower-numbered router
 forward:  A -> R1 -> R3 -> R5 -> R6 -> B        return: B -> R6 -> R4 -> R2 -> R1 -> A
 ```
 
 ## (b) OLSR (`part3_olsr`)
-- Routers run OLSR (priority 10); no routes are installed manually. The LANs are announced with OLSR
-  HNA entries (configuration, not route installation) and the LAN interfaces are excluded from OLSR.
-  Hosts use static default routes.
-- OLSR timers are shortened (Hello 0.5 s, TC 1 s, HNA 1 s instead of 2/5/5 s) so the LAN routes are
-  learned sooner. The SYNs at 1.2 s and 4.2 s are still lost while OLSR converges, and the handshake
-  succeeds at the 10.2 s retry. TCP itself uses its defaults (no timeout tuning).
-- Baseline: transfer starts ~10.2 s and runs at ~19.3 Mbps (the 20 Mbps core). R2-R4 fails at 20 s:
-  progress drops to ~0 for 2 s (22 s sample +1448 B) and is partial in the next (24 s), then the
-  3-hop path R1-R3-R5-R4 carries the transfer at full rate from 26 s. Restore at 32 s: no visible dip
-  (the fallback path already runs at link rate). R1-R2 fails at 50 s: ~3 s stall (52 s sample +14 KB),
-  resumes via R3-R5 at 54-56 s; restore at 62 s. Transfer ends ~98 s, BytesReceived = 188743680
-  (180 MiB), full file received; routing snapshots in `olsr-routes.txt`, 166 lost packets (TCP retransmitted).
-  Snapshots (R1 route to LAN B, `olsr-routes.txt`): via R2 (2-hop path) at 16, 40, 74 s; via R3 (3-hop
-  fallback R1-R3-R5-R4) at 28 s and 58 s, as expected.
-- `--fail1=24`: the transfer has run 4 s longer when the first failure hits; one fully stalled 2 s
-  sample (26 s), same recovery, same end time and nearly identical loss (167 vs 166).
+
+The five routers run OLSR and nothing installs routes by hand. Each LAN is announced to the mesh through an OLSR HNA entry, and the LAN-facing interfaces are excluded from OLSR itself. Hosts get static default routes to their local router. Hello, TC and HNA intervals are cut to 0.5, 1 and 1 s (defaults 2, 5 and 5) so the LAN routes appear sooner. Even so, the SYNs sent at 1.2 s and 4.2 s die while OLSR converges, and the handshake succeeds only at the 10.2 s retry. TCP keeps its default settings.
+
+In the baseline run the transfer starts around 10.2 s and settles at about 19.3 Mbps, the core link rate. R2-R4 fails at 20 s. The 22 s progress sample shows 1448 bytes and the 24 s sample 860 KB, and from 26 s the 3-hop path R1-R3-R5-R4 carries full rate. OLSR has to miss a few Hello and TC rounds before it drops the dead link, and TCP's retransmission timer stretches the pause a little more. Restoring R2-R4 at 32 s causes no visible dip because the fallback already runs at link speed. R1-R2 fails at 50 s and stalls the sink for about 3 s (14 KB in the 52 s sample), traffic resumes through R3 and R5 by 54 to 56 s, and R1-R2 comes back at 62 s. The file finishes near 98 s with BytesReceived = 188743680 (180 MiB) and 166 packets lost to the failures, all retransmitted by TCP. R1's table in `olsr-routes.txt` points to R2 at 16, 40 and 74 s and to R3 at 28 and 58 s, the fallback the topology predicts.
+
+Moving the first failure to 24 s changes little. The transfer has run four seconds longer when it hits, the 26 s sample reads zero, recovery looks the same, and the run ends at the same time with 167 lost packets against 166.
 
 ## (c) OSPF-like (`q4_ospf_failure`)
-Ipv4GlobalRouting with per-interface metrics (not real OSPF); routes are recomputed with
-`Ipv4GlobalRoutingHelper::RecomputeRoutingTables()` right after the interface goes down/up.
-- Costs: fast = 4 x 2 = 8, slow = 3 x 9 = 27 -> fast path first. At 14 s R1 routes LAN B via R3
-  (10.54.13.2), at 25 s via R2 (10.54.12.2, slow path), at 55 s via R3 again (`ospf-routes.txt`).
-- Evidence of recomputation: `results/ospf-metric2/ospf-routes.txt` holds every router's table at
-  t = 14, 25 and 55 s (`results/ospf-metric8/ospf-routes.txt` for the metric-8 run). R1's entry for LAN B
-  (10.54.7.0/24) is `10.54.13.2` (via R3, fast) at 14 s, `10.54.12.2` (via R2, slow) at 25 s and
-  `10.54.13.2` again at 55 s. The console shows both `RecomputeRoutingTables()` calls (18 s, 43 s).
-  Quick check: `grep -n "10.54.7.0" results/ospf-metric2/ospf-routes.txt`.
-- Metric 2: ~6.26 MB / 2 s (~25 Mbps, limited by the single TCP flow / 60 Mbps links) before failure,
-  ~4.8 MB / 2 s (the slow 20 Mbps path) during, back after 43 s; BytesReceived = 314572800 (300 MiB),
-  loss 0.006 %, average delay 22.8 ms.
-- All fast metrics = 8: fast = 32 > slow = 27, so the slow path is preferred from the start (R1 routes
-  via R2 at 14, 25 and 55 s), the failure of R3-R5 has no effect, 0 loss, avg delay 30.8 ms, 19.3 Mbps.
-- Ideone: the code needs ns-3, which Ideone cannot compile; upload the file there yourself if the grader still wants a link.
+
+ns-3 has no OSPF module, so Ipv4GlobalRouting with per-interface metrics stands in for it. Right after each interface goes down or up, `Ipv4GlobalRoutingHelper::RecomputeRoutingTables()` rebuilds every table. With metric 2 on the fast links and 9 on the slow ones, the fast path costs 4 x 2 = 8 against 27 for the slow one, so R1 starts out sending LAN B traffic via R3 (10.54.13.2). After R3-R5 fails at 18 s it switches to R2 (10.54.12.2), and after the restore at 43 s it returns to R3. `results/ospf-metric2/ospf-routes.txt` holds every router's table at 14, 25 and 55 s, and `grep -n "10.54.7.0" results/ospf-metric2/ospf-routes.txt` shows R1's entry. The console prints both recompute calls.
+
+On the fast path the sink gets about 6.26 MB every 2 s (roughly 25 Mbps), on the slow path 4.8 MB every 2 s, which is the 20 Mbps link rate. All 300 MiB arrive (314572800 bytes), loss is 0.006% and average delay 22.8 ms.
+
+Setting every fast metric to 8 makes the fast path cost 32, so the 27-cost slow path wins from the start. R1 uses R2 at 14, 25 and 55 s, the R3-R5 failure changes nothing, loss is zero, average delay is 30.8 ms and goodput 19.3 Mbps. The stop time went to 160 s because the slow path needs about 132 s for the file.
+
+Ideone cannot build ns-3, so a link there can only show the source of `scratch/q4_ospf_failure.cc`.
 
 ## (d) ARP and fragmentation (`finalquestion`)
-MTUs: LAN 4000, Core 1 1400, Core 2 900. Decoded captures: `fq-3000-decoded.txt` (`tcpdump -v`).
-- ARP: each LAN shows request/reply for the router/host pair (e.g. 10.66.1.2 -> 10.66.1.1 at 2.009 s,
-  10.66.3.1 -> 10.66.3.2 at 2.018 s, and the reverse lookups when the echo comes back).
-- 3000 B datagram (3008 B IP payload, total length 3028): not fragmented on LAN A (<= 4000).
-  Core 1: R1 fragments to 3 pieces, offsets 0/1376/2752, total lengths 1396/1396/276, MF=1,1,0.
-  Core 2: R2 re-fragments to 5 pieces: offsets 0, 880, 1376, 2256, 2752 with
-  lengths 900, 516, 900, 516, 276 (each 1396-byte fragment becomes 880 + 496 bytes of payload; the 276
-  fragment fits). All fragments keep the original IP identification (id 0, 1, ...). Host B reassembles.
-- Echo return: B sends one 3028-byte datagram; R3 fragments for Core 2 to 4 pieces (offsets 0, 880,
-  1760, 2640; lengths 900, 900, 900, 388). All fit Core 1's MTU, so R2 forwards them unchanged: the
-  return pattern (4 fragments) differs from the forward one (5), because fragments are never merged
-  by routers, only reassembled by the destination. Host A reassembles; the echo is 3000 B.
-- 600 B (`fq-600`): 628-byte IP packets, below every MTU: no fragments anywhere.
-- All 5 datagrams are delivered and echoed. Caveat: ns-3's ARP cache keeps only 3 packets pending while
-  resolving an address; at R3/Host B the first datagram produces 5 fragments, so with the default queue
-  the first datagram is lost (`fq-3000-arpq3`, run with `--arpQueue=3`). The default here is
-  `ArpCache::PendingQueueSize = 10`.
-- `bad cksum 0` in tcpdump is expected: ns-3 does not compute IP checksums unless enabled.
+
+MTUs are 4000 on the LANs, 1400 on Core 1 and 900 on Core 2. Decoded captures are in `results/fq-3000-decoded.txt` and `results/fq-600-decoded.txt` (tcpdump -v), and `results/fq-3000/console.txt` lists each send, receive and echo.
+
+Each LAN shows an ARP request and reply for its router and host: Host A asks for R1 at 2.009 s, R3 asks for Host B at 2.018 s, and the reverse lookups happen when the echo comes back.
+
+A 3000-byte datagram becomes a 3028-byte IP packet and crosses LAN A whole. R1 splits it for Core 1 into three fragments at offsets 0, 1376 and 2752, with total lengths 1396, 1396 and 276 and the more-fragments flag set on the first two. R2 then re-fragments for Core 2 into five fragments at offsets 0, 880, 1376, 2256 and 2752, with lengths 900, 516, 900, 516 and 276, because each 1396-byte piece carries 1376 bytes of payload that splits into 880 and 496. The 276-byte piece already fits. All five share the original IP identification, and Host B reassembles them.
+
+The echo takes a different shape. Host B sends a fresh 3028-byte packet and R3 cuts it for Core 2 into four fragments (offsets 0, 880, 1760 and 2640, lengths 900, 900, 900 and 388). Each already fits Core 1's 1400-byte MTU, so R2 forwards them untouched. That gives four fragments coming back against five going out, since routers only split packets and never merge them. Host A does the reassembly and gets 3000 bytes back.
+
+The 600-byte run makes 628-byte packets, below every MTU, so nothing fragments.
+
+All five datagrams are delivered and echoed, but only after raising ns-3's ARP pending queue from its default of 3 to 10 (`ArpCache::PendingQueueSize`). R3 hands Host B five fragments of the first datagram while ARP is still resolving, and the default queue keeps only three, so that first datagram never reassembles. `results/fq-3000-arpq3` is the run at the default (`--arpQueue=3`) and shows the loss. tcpdump prints `bad cksum 0` on every IP packet because ns-3 leaves checksums off by default.
 
 ## Notes on sources
-`ns-3-manual.pdf` (core manual) documents the error model used for the link failures
-(`RateErrorModel`), but not the CSMA/bridge/OLSR/global-routing/FlowMonitor helpers used here; those
-were written against the ns-3.42 headers/model library and validated by building and running.
+
+The core manual `ns-3-manual.pdf` covers the error model used to fail links (`RateErrorModel`). The CSMA, bridge, OLSR, global routing and FlowMonitor helpers sit in the model library instead, so those parts were written against the 3.42 headers and checked by building and running them.
