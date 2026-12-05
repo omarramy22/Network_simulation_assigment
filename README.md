@@ -39,7 +39,7 @@ Going to 96 B adds 24 B x 8 / 80 Mbps x 4 = 9.6 us: RTT rises from 0.080 to 0.08
   static-route table prescribes; IP forwarding does not require symmetric paths.
 - FlowMonitor loss is 0 here, so the full transfer completed (it only reports loss for packets still in
   flight at stop time, and there are none).
-- Topology:
+- Topology (editable draw.io file: `q2c-topology.drawio`, open in diagrams.net and export PNG):
 
 ```
 LAN A 10.22.1.0/24 (CSMA 80 Mbps, 8 us)            LAN B 10.22.6.0/24 (CSMA 80 Mbps, 8 us)
@@ -54,10 +54,9 @@ forward:  A -> R1 -> R3 -> R5 -> R6 -> B        return: B -> R6 -> R4 -> R2 -> R
 - Routers run OLSR (priority 10); no routes are installed manually. The LANs are announced with OLSR
   HNA entries (configuration, not route installation) and the LAN interfaces are excluded from OLSR.
   Hosts use static default routes.
-- OLSR timers are shortened (Hello 0.5 s, TC 1 s, HNA 1 s instead of 2/5/5 s) so the LAN routes exist
-  so routes exist early; the handshake still succeeds only at the 10.2 s retry (the
-  SYNs at 1.2 s and 4.2 s are lost while OLSR converges). TCP itself uses its defaults. With the default
-  OLSR timers the handshake only succeeded at 46 s, after the first failure.
+- OLSR timers are shortened (Hello 0.5 s, TC 1 s, HNA 1 s instead of 2/5/5 s) so the LAN routes are
+  learned sooner. The SYNs at 1.2 s and 4.2 s are still lost while OLSR converges, and the handshake
+  succeeds at the 10.2 s retry. TCP itself uses its defaults (no timeout tuning).
 - Baseline: transfer starts ~10.2 s and runs at ~19.3 Mbps (the 20 Mbps core). R2-R4 fails at 20 s:
   progress drops to ~0 for 2 s (22 s sample +1448 B) and is partial in the next (24 s), then the
   3-hop path R1-R3-R5-R4 carries the transfer at full rate from 26 s. Restore at 32 s: no visible dip
