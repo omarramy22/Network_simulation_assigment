@@ -1,0 +1,21 @@
+
+=== FlowMonitor ===
+Flow 1 10.22.1.2:49153 -> 10.22.6.2:9
+  txPackets=46349 rxPackets=46349 txBytes=69519016 rxBytes=69519016
+  throughput=29.739 Mbps meanDelay=23.723 ms loss=0.000 %
+Flow 2 10.22.6.2:9 -> 10.22.1.2:49153
+  txPackets=23176 rxPackets=23176 txBytes=1205156 rxBytes=1205156
+  throughput=0.516 Mbps meanDelay=12.107 ms loss=0.000 %
+TOTAL txPackets=69525 rxPackets=69525 txBytes=70724172 rxBytes=70724172 lost=0
+
+=== Per-link transmitted bytes (forward = data, return = ACKs) ===
+  R1->R3  46349 pkts  69611714 bytes
+  R2->R1  23176 pkts  1251508 bytes
+  R3->R5  46349 pkts  69611714 bytes
+  R4->R2  23176 pkts  1251508 bytes
+  R5->R6  46349 pkts  69611714 bytes
+  R6->R4  23176 pkts  1251508 bytes
+
+BytesReceived = 67108864 (expected 67108864 = 64 MiB)
+Transfer completed at t = 19.877 s
+wall 2.43s

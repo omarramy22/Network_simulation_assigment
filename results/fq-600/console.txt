@@ -1,0 +1,16 @@
+2.000000 s  A client sent     600 bytes
+2.017453 s  B server received 600 bytes
+2.031907 s  A client received echo 600 bytes
+3.000000 s  A client sent     600 bytes
+3.000408 s  B server received 600 bytes
+3.000818 s  A client received echo 600 bytes
+4.000000 s  A client sent     600 bytes
+4.000408 s  B server received 600 bytes
+4.000818 s  A client received echo 600 bytes
+5.000000 s  A client sent     600 bytes
+5.000408 s  B server received 600 bytes
+5.000818 s  A client received echo 600 bytes
+6.000000 s  A client sent     600 bytes
+6.000408 s  B server received 600 bytes
+6.000818 s  A client received echo 600 bytes
+wall 0.34s

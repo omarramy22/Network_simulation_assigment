@@ -1,0 +1,64 @@
+t=   2.0 s  received=         0 B  (+0 B in last 2 s)   <-- STALLED
+t=   4.0 s  received=         0 B  (+0 B in last 2 s)   <-- STALLED
+t=   6.0 s  received=         0 B  (+0 B in last 2 s)   <-- STALLED
+t=   8.0 s  received=         0 B  (+0 B in last 2 s)   <-- STALLED
+t=  10.0 s  received=         0 B  (+0 B in last 2 s)   <-- STALLED
+t=  12.0 s  received=   4154312 B  (+4154312 B in last 2 s)
+t=  14.0 s  received=   8974704 B  (+4820392 B in last 2 s)
+t=  16.0 s  received=  13793648 B  (+4818944 B in last 2 s)
+t=  18.0 s  received=  18614040 B  (+4820392 B in last 2 s)
+*** t=20.0 s  link R2-R4 FAILS ***
+t=  20.0 s  received=  23432984 B  (+4818944 B in last 2 s)
+t=  22.0 s  received=  23434432 B  (+1448 B in last 2 s)
+t=  24.0 s  received=  24294544 B  (+860112 B in last 2 s)
+t=  26.0 s  received=  29012128 B  (+4717584 B in last 2 s)
+t=  28.0 s  received=  33832520 B  (+4820392 B in last 2 s)
+t=  30.0 s  received=  38651464 B  (+4818944 B in last 2 s)
+*** t=32.0 s  link R2-R4 RESTORED ***
+t=  32.0 s  received=  43471856 B  (+4820392 B in last 2 s)
+t=  34.0 s  received=  48295144 B  (+4823288 B in last 2 s)
+t=  36.0 s  received=  53114088 B  (+4818944 B in last 2 s)
+t=  38.0 s  received=  57934480 B  (+4820392 B in last 2 s)
+t=  40.0 s  received=  62753424 B  (+4818944 B in last 2 s)
+t=  42.0 s  received=  67572368 B  (+4818944 B in last 2 s)
+t=  44.0 s  received=  72392760 B  (+4820392 B in last 2 s)
+t=  46.0 s  received=  77211704 B  (+4818944 B in last 2 s)
+t=  48.0 s  received=  82032096 B  (+4820392 B in last 2 s)
+*** t=50.0 s  link R1-R2 FAILS ***
+t=  50.0 s  received=  86851040 B  (+4818944 B in last 2 s)
+t=  52.0 s  received=  86865520 B  (+14480 B in last 2 s)
+t=  54.0 s  received=  89104128 B  (+2238608 B in last 2 s)
+t=  56.0 s  received=  93923072 B  (+4818944 B in last 2 s)
+t=  58.0 s  received=  98743464 B  (+4820392 B in last 2 s)
+t=  60.0 s  received= 103562408 B  (+4818944 B in last 2 s)
+*** t=62.0 s  link R1-R2 RESTORED ***
+t=  62.0 s  received= 108382800 B  (+4820392 B in last 2 s)
+t=  64.0 s  received= 113201744 B  (+4818944 B in last 2 s)
+t=  66.0 s  received= 118022136 B  (+4820392 B in last 2 s)
+t=  68.0 s  received= 122841080 B  (+4818944 B in last 2 s)
+t=  70.0 s  received= 127661472 B  (+4820392 B in last 2 s)
+t=  72.0 s  received= 132480416 B  (+4818944 B in last 2 s)
+t=  74.0 s  received= 137299360 B  (+4818944 B in last 2 s)
+t=  76.0 s  received= 142119752 B  (+4820392 B in last 2 s)
+t=  78.0 s  received= 146938696 B  (+4818944 B in last 2 s)
+t=  80.0 s  received= 151759088 B  (+4820392 B in last 2 s)
+t=  82.0 s  received= 156578032 B  (+4818944 B in last 2 s)
+t=  84.0 s  received= 161398424 B  (+4820392 B in last 2 s)
+t=  86.0 s  received= 166217368 B  (+4818944 B in last 2 s)
+t=  88.0 s  received= 171036312 B  (+4818944 B in last 2 s)
+t=  90.0 s  received= 175856704 B  (+4820392 B in last 2 s)
+t=  92.0 s  received= 180675648 B  (+4818944 B in last 2 s)
+t=  94.0 s  received= 185496040 B  (+4820392 B in last 2 s)
+t=  96.0 s  received= 188743680 B  (+3247640 B in last 2 s)
+t=  98.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- transfer complete
+
+=== FlowMonitor ===
+Flow 1 10.33.1.2:49153 -> 10.33.4.2:9
+  txPackets=130594 rxPackets=130447 txBytes=195883548 rxBytes=195665936
+  throughput=16.623 Mbps meanDelay=41.811 ms lost=147
+Flow 2 10.33.4.2:9 -> 10.33.1.2:49153
+  txPackets=65363 rxPackets=65344 txBytes=3400400 rxBytes=3399412
+  throughput=0.319 Mbps meanDelay=11.314 ms lost=19
+TOTAL txPackets=195957 rxPackets=195791 txBytes=199283948 rxBytes=199065348 lost=166
+
+BytesReceived = 188743680 (expected 188743680 = 180 MiB) -> FULL FILE RECEIVED

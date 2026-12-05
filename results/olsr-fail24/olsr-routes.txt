@@ -1,0 +1,705 @@
+
+######## t = 16 s ########
+Node: 0, Time: +16.001s, Local time: +16.001s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 0, Time: +16.001s, Local time: +16.001s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.4.1       10.33.12.2      2               2
+10.33.12.2      10.33.12.2      2               1
+10.33.13.2      10.33.13.2      3               1
+10.33.24.1      10.33.12.2      2               1
+10.33.24.2      10.33.12.2      2               2
+10.33.35.1      10.33.13.2      3               1
+10.33.35.2      10.33.13.2      3               2
+10.33.45.1      10.33.12.2      2               2
+10.33.45.2      10.33.13.2      3               2
+
+HNA Routing Table:
+Node: 0, Time: +16.001s, Local time: +16.001s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.4.0       10.33.12.2      255.255.255.0   UGS   2      -      -   2
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 0, Time: +16.001s, Local time: +16.001s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.1.0       0.0.0.0         255.255.255.0   U     0      -      -   1
+10.33.12.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+10.33.13.0      0.0.0.0         255.255.255.252 U     0      -      -   3
+
+Node: 1, Time: +16.002s, Local time: +16.002s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 1, Time: +16.002s, Local time: +16.002s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.12.1      1               1
+10.33.4.1       10.33.24.2      2               1
+10.33.12.1      10.33.12.1      1               1
+10.33.13.1      10.33.12.1      1               1
+10.33.13.2      10.33.12.1      1               2
+10.33.24.2      10.33.24.2      2               1
+10.33.35.1      10.33.12.1      1               2
+10.33.35.2      10.33.24.2      2               2
+10.33.45.1      10.33.24.2      2               1
+10.33.45.2      10.33.24.2      2               2
+
+HNA Routing Table:
+Node: 1, Time: +16.002s, Local time: +16.002s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.1.0       10.33.12.1      255.255.255.0   UGS   1      -      -   1
+10.33.4.0       10.33.24.2      255.255.255.0   UGS   1      -      -   2
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 1, Time: +16.002s, Local time: +16.002s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.12.0      0.0.0.0         255.255.255.252 U     0      -      -   1
+10.33.24.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+
+Node: 2, Time: +16.003s, Local time: +16.003s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 2, Time: +16.003s, Local time: +16.003s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.13.1      1               1
+10.33.4.1       10.33.35.2      2               2
+10.33.12.1      10.33.13.1      1               1
+10.33.12.2      10.33.13.1      1               2
+10.33.13.1      10.33.13.1      1               1
+10.33.24.1      10.33.13.1      1               2
+10.33.24.2      10.33.35.2      2               2
+10.33.35.2      10.33.35.2      2               1
+10.33.45.1      10.33.35.2      2               2
+10.33.45.2      10.33.35.2      2               1
+
+HNA Routing Table:
+Node: 2, Time: +16.003s, Local time: +16.003s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.4.0       10.33.35.2      255.255.255.0   UGS   2      -      -   2
+10.33.1.0       10.33.13.1      255.255.255.0   UGS   1      -      -   1
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 2, Time: +16.003s, Local time: +16.003s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.13.0      0.0.0.0         255.255.255.252 U     0      -      -   1
+10.33.35.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+
+Node: 3, Time: +16.004s, Local time: +16.004s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 3, Time: +16.004s, Local time: +16.004s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.24.1      2               2
+10.33.12.1      10.33.24.1      2               2
+10.33.12.2      10.33.24.1      2               1
+10.33.13.1      10.33.24.1      2               2
+10.33.13.2      10.33.45.2      3               2
+10.33.24.1      10.33.24.1      2               1
+10.33.35.1      10.33.45.2      3               2
+10.33.35.2      10.33.45.2      3               1
+10.33.45.2      10.33.45.2      3               1
+
+HNA Routing Table:
+Node: 3, Time: +16.004s, Local time: +16.004s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.1.0       10.33.24.1      255.255.255.0   UGS   2      -      -   2
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 3, Time: +16.004s, Local time: +16.004s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.4.0       0.0.0.0         255.255.255.0   U     0      -      -   1
+10.33.24.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+10.33.45.0      0.0.0.0         255.255.255.252 U     0      -      -   3
+
+Node: 4, Time: +16.005s, Local time: +16.005s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 4, Time: +16.005s, Local time: +16.005s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.35.1      1               2
+10.33.4.1       10.33.45.1      2               1
+10.33.12.1      10.33.35.1      1               2
+10.33.12.2      10.33.45.1      2               2
+10.33.13.1      10.33.35.1      1               2
+10.33.13.2      10.33.35.1      1               1
+10.33.24.1      10.33.45.1      2               2
+10.33.24.2      10.33.45.1      2               1
+10.33.35.1      10.33.35.1      1               1
+10.33.45.1      10.33.45.1      2               1
+
+HNA Routing Table:
+Node: 4, Time: +16.005s, Local time: +16.005s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.4.0       10.33.45.1      255.255.255.0   UGS   1      -      -   2
+10.33.1.0       10.33.35.1      255.255.255.0   UGS   2      -      -   1
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 4, Time: +16.005s, Local time: +16.005s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.35.0      0.0.0.0         255.255.255.252 U     0      -      -   1
+10.33.45.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+
+
+######## t = 28 s ########
+Node: 0, Time: +28.001s, Local time: +28.001s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 0, Time: +28.001s, Local time: +28.001s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.4.1       10.33.13.2      3               3
+10.33.12.2      10.33.12.2      2               1
+10.33.13.2      10.33.13.2      3               1
+10.33.24.1      10.33.12.2      2               1
+10.33.24.2      10.33.13.2      3               3
+10.33.35.1      10.33.13.2      3               1
+10.33.35.2      10.33.13.2      3               2
+10.33.45.1      10.33.13.2      3               3
+10.33.45.2      10.33.13.2      3               2
+
+HNA Routing Table:
+Node: 0, Time: +28.001s, Local time: +28.001s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.4.0       10.33.13.2      255.255.255.0   UGS   3      -      -   3
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 0, Time: +28.001s, Local time: +28.001s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.1.0       0.0.0.0         255.255.255.0   U     0      -      -   1
+10.33.12.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+10.33.13.0      0.0.0.0         255.255.255.252 U     0      -      -   3
+
+Node: 1, Time: +28.002s, Local time: +28.002s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 1, Time: +28.002s, Local time: +28.002s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.12.1      1               1
+10.33.4.1       10.33.12.1      1               4
+10.33.12.1      10.33.12.1      1               1
+10.33.12.2      10.33.12.1      1               5
+10.33.13.1      10.33.12.1      1               1
+10.33.13.2      10.33.12.1      1               2
+10.33.24.1      10.33.12.1      1               5
+10.33.24.2      10.33.12.1      1               4
+10.33.35.1      10.33.12.1      1               2
+10.33.35.2      10.33.12.1      1               3
+10.33.45.1      10.33.12.1      1               4
+10.33.45.2      10.33.12.1      1               3
+
+HNA Routing Table:
+Node: 1, Time: +28.002s, Local time: +28.002s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.4.0       10.33.12.1      255.255.255.0   UGS   4      -      -   1
+10.33.1.0       10.33.12.1      255.255.255.0   UGS   1      -      -   1
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 1, Time: +28.002s, Local time: +28.002s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.12.0      0.0.0.0         255.255.255.252 U     0      -      -   1
+10.33.24.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+
+Node: 2, Time: +28.003s, Local time: +28.003s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 2, Time: +28.003s, Local time: +28.003s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.13.1      1               1
+10.33.4.1       10.33.35.2      2               2
+10.33.12.1      10.33.13.1      1               1
+10.33.12.2      10.33.13.1      1               2
+10.33.13.1      10.33.13.1      1               1
+10.33.24.1      10.33.13.1      1               2
+10.33.24.2      10.33.35.2      2               2
+10.33.35.2      10.33.35.2      2               1
+10.33.45.1      10.33.35.2      2               2
+10.33.45.2      10.33.35.2      2               1
+
+HNA Routing Table:
+Node: 2, Time: +28.003s, Local time: +28.003s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.4.0       10.33.35.2      255.255.255.0   UGS   2      -      -   2
+10.33.1.0       10.33.13.1      255.255.255.0   UGS   1      -      -   1
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 2, Time: +28.003s, Local time: +28.003s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.13.0      0.0.0.0         255.255.255.252 U     0      -      -   1
+10.33.35.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+
+Node: 3, Time: +28.004s, Local time: +28.004s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 3, Time: +28.004s, Local time: +28.004s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.45.2      3               3
+10.33.4.1       10.33.45.2      3               5
+10.33.12.1      10.33.45.2      3               3
+10.33.12.2      10.33.45.2      3               4
+10.33.13.1      10.33.45.2      3               3
+10.33.13.2      10.33.45.2      3               2
+10.33.24.1      10.33.45.2      3               4
+10.33.24.2      10.33.45.2      3               5
+10.33.35.1      10.33.45.2      3               2
+10.33.35.2      10.33.45.2      3               1
+10.33.45.1      10.33.45.2      3               5
+10.33.45.2      10.33.45.2      3               1
+
+HNA Routing Table:
+Node: 3, Time: +28.004s, Local time: +28.004s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.1.0       10.33.45.2      255.255.255.0   UGS   3      -      -   3
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 3, Time: +28.004s, Local time: +28.004s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.4.0       0.0.0.0         255.255.255.0   U     0      -      -   1
+10.33.24.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+10.33.45.0      0.0.0.0         255.255.255.252 U     0      -      -   3
+
+Node: 4, Time: +28.005s, Local time: +28.005s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 4, Time: +28.005s, Local time: +28.005s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.35.1      1               2
+10.33.4.1       10.33.45.1      2               1
+10.33.12.1      10.33.35.1      1               2
+10.33.12.2      10.33.35.1      1               3
+10.33.13.1      10.33.35.1      1               2
+10.33.13.2      10.33.35.1      1               1
+10.33.24.1      10.33.35.1      1               3
+10.33.24.2      10.33.45.1      2               1
+10.33.35.1      10.33.35.1      1               1
+10.33.45.1      10.33.45.1      2               1
+
+HNA Routing Table:
+Node: 4, Time: +28.005s, Local time: +28.005s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.1.0       10.33.35.1      255.255.255.0   UGS   2      -      -   1
+10.33.4.0       10.33.45.1      255.255.255.0   UGS   1      -      -   2
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 4, Time: +28.005s, Local time: +28.005s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.35.0      0.0.0.0         255.255.255.252 U     0      -      -   1
+10.33.45.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+
+
+######## t = 40 s ########
+Node: 0, Time: +40.001s, Local time: +40.001s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 0, Time: +40.001s, Local time: +40.001s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.4.1       10.33.12.2      2               2
+10.33.12.2      10.33.12.2      2               1
+10.33.13.2      10.33.13.2      3               1
+10.33.24.1      10.33.12.2      2               1
+10.33.24.2      10.33.12.2      2               2
+10.33.35.1      10.33.13.2      3               1
+10.33.35.2      10.33.13.2      3               2
+10.33.45.1      10.33.12.2      2               2
+10.33.45.2      10.33.13.2      3               2
+
+HNA Routing Table:
+Node: 0, Time: +40.001s, Local time: +40.001s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.4.0       10.33.12.2      255.255.255.0   UGS   2      -      -   2
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 0, Time: +40.001s, Local time: +40.001s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.1.0       0.0.0.0         255.255.255.0   U     0      -      -   1
+10.33.12.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+10.33.13.0      0.0.0.0         255.255.255.252 U     0      -      -   3
+
+Node: 1, Time: +40.002s, Local time: +40.002s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 1, Time: +40.002s, Local time: +40.002s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.12.1      1               1
+10.33.4.1       10.33.24.2      2               1
+10.33.12.1      10.33.12.1      1               1
+10.33.13.1      10.33.12.1      1               1
+10.33.13.2      10.33.12.1      1               2
+10.33.24.2      10.33.24.2      2               1
+10.33.35.1      10.33.12.1      1               2
+10.33.35.2      10.33.24.2      2               2
+10.33.45.1      10.33.24.2      2               1
+10.33.45.2      10.33.24.2      2               2
+
+HNA Routing Table:
+Node: 1, Time: +40.002s, Local time: +40.002s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.4.0       10.33.24.2      255.255.255.0   UGS   1      -      -   2
+10.33.1.0       10.33.12.1      255.255.255.0   UGS   1      -      -   1
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 1, Time: +40.002s, Local time: +40.002s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.12.0      0.0.0.0         255.255.255.252 U     0      -      -   1
+10.33.24.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+
+Node: 2, Time: +40.003s, Local time: +40.003s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 2, Time: +40.003s, Local time: +40.003s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.13.1      1               1
+10.33.4.1       10.33.35.2      2               2
+10.33.12.1      10.33.13.1      1               1
+10.33.12.2      10.33.13.1      1               2
+10.33.13.1      10.33.13.1      1               1
+10.33.24.1      10.33.13.1      1               2
+10.33.24.2      10.33.35.2      2               2
+10.33.35.2      10.33.35.2      2               1
+10.33.45.1      10.33.35.2      2               2
+10.33.45.2      10.33.35.2      2               1
+
+HNA Routing Table:
+Node: 2, Time: +40.003s, Local time: +40.003s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.1.0       10.33.13.1      255.255.255.0   UGS   1      -      -   1
+10.33.4.0       10.33.35.2      255.255.255.0   UGS   2      -      -   2
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 2, Time: +40.003s, Local time: +40.003s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.13.0      0.0.0.0         255.255.255.252 U     0      -      -   1
+10.33.35.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+
+Node: 3, Time: +40.004s, Local time: +40.004s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 3, Time: +40.004s, Local time: +40.004s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.24.1      2               2
+10.33.12.1      10.33.24.1      2               2
+10.33.12.2      10.33.24.1      2               1
+10.33.13.1      10.33.24.1      2               2
+10.33.13.2      10.33.45.2      3               2
+10.33.24.1      10.33.24.1      2               1
+10.33.35.1      10.33.45.2      3               2
+10.33.35.2      10.33.45.2      3               1
+10.33.45.2      10.33.45.2      3               1
+
+HNA Routing Table:
+Node: 3, Time: +40.004s, Local time: +40.004s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.1.0       10.33.24.1      255.255.255.0   UGS   2      -      -   2
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 3, Time: +40.004s, Local time: +40.004s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.4.0       0.0.0.0         255.255.255.0   U     0      -      -   1
+10.33.24.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+10.33.45.0      0.0.0.0         255.255.255.252 U     0      -      -   3
+
+Node: 4, Time: +40.005s, Local time: +40.005s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 4, Time: +40.005s, Local time: +40.005s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.35.1      1               2
+10.33.4.1       10.33.45.1      2               1
+10.33.12.1      10.33.35.1      1               2
+10.33.12.2      10.33.45.1      2               2
+10.33.13.1      10.33.35.1      1               2
+10.33.13.2      10.33.35.1      1               1
+10.33.24.1      10.33.45.1      2               2
+10.33.24.2      10.33.45.1      2               1
+10.33.35.1      10.33.35.1      1               1
+10.33.45.1      10.33.45.1      2               1
+
+HNA Routing Table:
+Node: 4, Time: +40.005s, Local time: +40.005s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.1.0       10.33.35.1      255.255.255.0   UGS   2      -      -   1
+10.33.4.0       10.33.45.1      255.255.255.0   UGS   1      -      -   2
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 4, Time: +40.005s, Local time: +40.005s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.35.0      0.0.0.0         255.255.255.252 U     0      -      -   1
+10.33.45.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+
+
+######## t = 58 s ########
+Node: 0, Time: +58.001s, Local time: +58.001s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 0, Time: +58.001s, Local time: +58.001s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.4.1       10.33.13.2      3               3
+10.33.12.2      10.33.13.2      3               4
+10.33.13.2      10.33.13.2      3               1
+10.33.24.1      10.33.13.2      3               4
+10.33.24.2      10.33.13.2      3               3
+10.33.35.1      10.33.13.2      3               1
+10.33.35.2      10.33.13.2      3               2
+10.33.45.1      10.33.13.2      3               3
+10.33.45.2      10.33.13.2      3               2
+
+HNA Routing Table:
+Node: 0, Time: +58.001s, Local time: +58.001s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.4.0       10.33.13.2      255.255.255.0   UGS   3      -      -   3
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 0, Time: +58.001s, Local time: +58.001s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.1.0       0.0.0.0         255.255.255.0   U     0      -      -   1
+10.33.12.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+10.33.13.0      0.0.0.0         255.255.255.252 U     0      -      -   3
+
+Node: 1, Time: +58.002s, Local time: +58.002s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 1, Time: +58.002s, Local time: +58.002s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.24.2      2               4
+10.33.4.1       10.33.24.2      2               1
+10.33.12.1      10.33.24.2      2               4
+10.33.13.1      10.33.24.2      2               4
+10.33.13.2      10.33.24.2      2               3
+10.33.24.2      10.33.24.2      2               1
+10.33.35.1      10.33.24.2      2               3
+10.33.35.2      10.33.24.2      2               2
+10.33.45.1      10.33.24.2      2               1
+10.33.45.2      10.33.24.2      2               2
+
+HNA Routing Table:
+Node: 1, Time: +58.002s, Local time: +58.002s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.4.0       10.33.24.2      255.255.255.0   UGS   1      -      -   2
+10.33.1.0       10.33.24.2      255.255.255.0   UGS   4      -      -   2
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 1, Time: +58.002s, Local time: +58.002s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.12.0      0.0.0.0         255.255.255.252 U     0      -      -   1
+10.33.24.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+
+Node: 2, Time: +58.003s, Local time: +58.003s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 2, Time: +58.003s, Local time: +58.003s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.13.1      1               1
+10.33.4.1       10.33.35.2      2               2
+10.33.12.1      10.33.13.1      1               1
+10.33.12.2      10.33.35.2      2               3
+10.33.13.1      10.33.13.1      1               1
+10.33.24.1      10.33.35.2      2               3
+10.33.24.2      10.33.35.2      2               2
+10.33.35.2      10.33.35.2      2               1
+10.33.45.1      10.33.35.2      2               2
+10.33.45.2      10.33.35.2      2               1
+
+HNA Routing Table:
+Node: 2, Time: +58.003s, Local time: +58.003s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.1.0       10.33.13.1      255.255.255.0   UGS   1      -      -   1
+10.33.4.0       10.33.35.2      255.255.255.0   UGS   2      -      -   2
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 2, Time: +58.003s, Local time: +58.003s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.13.0      0.0.0.0         255.255.255.252 U     0      -      -   1
+10.33.35.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+
+Node: 3, Time: +58.004s, Local time: +58.004s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 3, Time: +58.004s, Local time: +58.004s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.45.2      3               3
+10.33.12.1      10.33.45.2      3               3
+10.33.12.2      10.33.24.1      2               1
+10.33.13.1      10.33.45.2      3               3
+10.33.13.2      10.33.45.2      3               2
+10.33.24.1      10.33.24.1      2               1
+10.33.35.1      10.33.45.2      3               2
+10.33.35.2      10.33.45.2      3               1
+10.33.45.2      10.33.45.2      3               1
+
+HNA Routing Table:
+Node: 3, Time: +58.004s, Local time: +58.004s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.1.0       10.33.45.2      255.255.255.0   UGS   3      -      -   3
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 3, Time: +58.004s, Local time: +58.004s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.4.0       0.0.0.0         255.255.255.0   U     0      -      -   1
+10.33.24.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+10.33.45.0      0.0.0.0         255.255.255.252 U     0      -      -   3
+
+Node: 4, Time: +58.005s, Local time: +58.005s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 4, Time: +58.005s, Local time: +58.005s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.35.1      1               2
+10.33.4.1       10.33.45.1      2               1
+10.33.12.1      10.33.35.1      1               2
+10.33.12.2      10.33.45.1      2               2
+10.33.13.1      10.33.35.1      1               2
+10.33.13.2      10.33.35.1      1               1
+10.33.24.1      10.33.45.1      2               2
+10.33.24.2      10.33.45.1      2               1
+10.33.35.1      10.33.35.1      1               1
+10.33.45.1      10.33.45.1      2               1
+
+HNA Routing Table:
+Node: 4, Time: +58.005s, Local time: +58.005s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.1.0       10.33.35.1      255.255.255.0   UGS   2      -      -   1
+10.33.4.0       10.33.45.1      255.255.255.0   UGS   1      -      -   2
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 4, Time: +58.005s, Local time: +58.005s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.35.0      0.0.0.0         255.255.255.252 U     0      -      -   1
+10.33.45.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+
+
+######## t = 74 s ########
+Node: 0, Time: +74.001s, Local time: +74.001s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 0, Time: +74.001s, Local time: +74.001s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.4.1       10.33.12.2      2               2
+10.33.12.2      10.33.12.2      2               1
+10.33.13.2      10.33.13.2      3               1
+10.33.24.1      10.33.12.2      2               1
+10.33.24.2      10.33.12.2      2               2
+10.33.35.1      10.33.13.2      3               1
+10.33.35.2      10.33.13.2      3               2
+10.33.45.1      10.33.12.2      2               2
+10.33.45.2      10.33.13.2      3               2
+
+HNA Routing Table:
+Node: 0, Time: +74.001s, Local time: +74.001s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.4.0       10.33.12.2      255.255.255.0   UGS   2      -      -   2
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 0, Time: +74.001s, Local time: +74.001s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.1.0       0.0.0.0         255.255.255.0   U     0      -      -   1
+10.33.12.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+10.33.13.0      0.0.0.0         255.255.255.252 U     0      -      -   3
+
+Node: 1, Time: +74.002s, Local time: +74.002s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 1, Time: +74.002s, Local time: +74.002s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.12.1      1               1
+10.33.4.1       10.33.24.2      2               1
+10.33.12.1      10.33.12.1      1               1
+10.33.13.1      10.33.12.1      1               1
+10.33.13.2      10.33.12.1      1               2
+10.33.24.2      10.33.24.2      2               1
+10.33.35.1      10.33.12.1      1               2
+10.33.35.2      10.33.24.2      2               2
+10.33.45.1      10.33.24.2      2               1
+10.33.45.2      10.33.24.2      2               2
+
+HNA Routing Table:
+Node: 1, Time: +74.002s, Local time: +74.002s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.4.0       10.33.24.2      255.255.255.0   UGS   1      -      -   2
+10.33.1.0       10.33.12.1      255.255.255.0   UGS   1      -      -   1
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 1, Time: +74.002s, Local time: +74.002s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.12.0      0.0.0.0         255.255.255.252 U     0      -      -   1
+10.33.24.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+
+Node: 2, Time: +74.003s, Local time: +74.003s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 2, Time: +74.003s, Local time: +74.003s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.13.1      1               1
+10.33.4.1       10.33.35.2      2               2
+10.33.12.1      10.33.13.1      1               1
+10.33.12.2      10.33.13.1      1               2
+10.33.13.1      10.33.13.1      1               1
+10.33.24.1      10.33.13.1      1               2
+10.33.24.2      10.33.35.2      2               2
+10.33.35.2      10.33.35.2      2               1
+10.33.45.1      10.33.35.2      2               2
+10.33.45.2      10.33.35.2      2               1
+
+HNA Routing Table:
+Node: 2, Time: +74.003s, Local time: +74.003s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.4.0       10.33.35.2      255.255.255.0   UGS   2      -      -   2
+10.33.1.0       10.33.13.1      255.255.255.0   UGS   1      -      -   1
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 2, Time: +74.003s, Local time: +74.003s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.13.0      0.0.0.0         255.255.255.252 U     0      -      -   1
+10.33.35.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+
+Node: 3, Time: +74.004s, Local time: +74.004s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 3, Time: +74.004s, Local time: +74.004s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.24.1      2               2
+10.33.12.1      10.33.24.1      2               2
+10.33.12.2      10.33.24.1      2               1
+10.33.13.1      10.33.24.1      2               2
+10.33.13.2      10.33.45.2      3               2
+10.33.24.1      10.33.24.1      2               1
+10.33.35.1      10.33.45.2      3               2
+10.33.35.2      10.33.45.2      3               1
+10.33.45.2      10.33.45.2      3               1
+
+HNA Routing Table:
+Node: 3, Time: +74.004s, Local time: +74.004s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.1.0       10.33.24.1      255.255.255.0   UGS   2      -      -   2
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 3, Time: +74.004s, Local time: +74.004s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.4.0       0.0.0.0         255.255.255.0   U     0      -      -   1
+10.33.24.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+10.33.45.0      0.0.0.0         255.255.255.252 U     0      -      -   3
+
+Node: 4, Time: +74.005s, Local time: +74.005s, Ipv4ListRouting table
+  Priority: 10 Protocol: ns3::olsr::RoutingProtocol
+Node: 4, Time: +74.005s, Local time: +74.005s, OLSR Routing table
+Destination     NextHop         Interface       Distance
+10.33.1.1       10.33.35.1      1               2
+10.33.4.1       10.33.45.1      2               1
+10.33.12.1      10.33.35.1      1               2
+10.33.12.2      10.33.45.1      2               2
+10.33.13.1      10.33.35.1      1               2
+10.33.13.2      10.33.35.1      1               1
+10.33.24.1      10.33.45.1      2               2
+10.33.24.2      10.33.45.1      2               1
+10.33.35.1      10.33.35.1      1               1
+10.33.45.1      10.33.45.1      2               1
+
+HNA Routing Table:
+Node: 4, Time: +74.005s, Local time: +74.005s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.33.4.0       10.33.45.1      255.255.255.0   UGS   1      -      -   2
+10.33.1.0       10.33.35.1      255.255.255.0   UGS   2      -      -   1
+
+  Priority: 0 Protocol: ns3::Ipv4StaticRouting
+Node: 4, Time: +74.005s, Local time: +74.005s, Ipv4StaticRouting table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+127.0.0.0       0.0.0.0         255.0.0.0       U     0      -      -   0
+10.33.35.0      0.0.0.0         255.255.255.252 U     0      -      -   1
+10.33.45.0      0.0.0.0         255.255.255.252 U     0      -      -   2
+
