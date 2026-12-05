@@ -21,7 +21,7 @@ LD_LIBRARY_PATH=build/lib build/scratch/ns3.42-<name> <args>
 | (d) ARP/fragmentation | `scratch/finalquestion.cc` | `--size=3000`, `--size=600` (`fq-3000`, `fq-600`) |
 
 ## Ping LAN
-Terminal screenshots: `results/lan-ping-72/screenshot.png`, `results/lan-ping-96/screenshot.png` (`demo.sh <payload>` reproduces them).
+Terminal screenshots: `results/lan-ping-72/screenshot.png`, `results/lan-ping-96/screenshot.png` (`demo.sh lan-ping --payload=<n> --stop=11` reproduces them). The Ping log component output (needs ns-3 built with `-DNS3_LOG=ON`; the Release build compiles logging out) is in `console-with-log.txt` in each folder, made with `ns3.42-lan-ping-default`; it timestamps each request and echo reply (first: sent 1.000000 s, reply 1.014198 s; later: 0.00008 s).
 RTT of the first ping is 14.198 ms (72 B) / 14.208 ms (96 B); every later ping is 0.08 ms / 0.089 ms.
 The first request triggers ARP in both directions (`lan-ping-72/lan-ping-0-0.pcap`: request/reply at
 t=1.006 s, then n1 ARPs for n0 at 1.014 s before it can answer), so the first RTT is dominated by ARP
