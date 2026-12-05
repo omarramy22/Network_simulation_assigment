@@ -42,7 +42,8 @@ main(int argc, char* argv[])
     cmd.AddValue("pcap", "Write PCAPs (shows the ARP exchange)", pcap);
     cmd.Parse(argc, argv);
 
-    LogComponentEnable("Ping", LOG_LEVEL_INFO); // Ping log component, as the task asks
+    // Ping log component (needs a build with logging, e.g. -DNS3_LOG=ON); time/node prefixes added
+    LogComponentEnable("Ping", (LogLevel)(LOG_LEVEL_INFO | LOG_PREFIX_TIME | LOG_PREFIX_NODE));
     LogComponentEnable("LanPing", LOG_LEVEL_INFO);
 
     NodeContainer hosts;
