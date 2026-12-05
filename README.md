@@ -20,6 +20,11 @@ LD_LIBRARY_PATH=build/lib build/scratch/ns3.42-<name> <args>
 | (c) OSPF-like | `scratch/q4_ospf_failure.cc` | default (fast metric 2), `--fastMetric=8 --stop=160` (`ospf-metric2`, `ospf-metric8`) |
 | (d) ARP/fragmentation | `scratch/finalquestion.cc` | `--size=3000`, `--size=600` (`fq-3000`, `fq-600`) |
 
+## Screenshots
+All terminal screenshots are in `screenshots/` (ping 72/96 with the Ping log, (a) 64/48 MiB, (b) baseline and
+`--fail1=24`, (c) metric 2 and 8, (d) 3000/600 B). The ping screenshots without log lines are in
+`results/lan-ping-72|96/screenshot.png`.
+
 ## Ping LAN
 Terminal screenshots: `results/lan-ping-72/screenshot.png`, `results/lan-ping-96/screenshot.png` (`demo.sh lan-ping --payload=<n> --stop=11` reproduces them). The Ping log component output (needs ns-3 built with `-DNS3_LOG=ON`; the Release build compiles logging out) is in `console-with-log.txt` in each folder, made with `ns3.42-lan-ping-default`; it timestamps each request and echo reply (first: sent 1.000000 s, reply 1.014198 s; later: 0.00008 s).
 RTT of the first ping is 14.198 ms (72 B) / 14.208 ms (96 B); every later ping is 0.08 ms / 0.089 ms.
@@ -63,6 +68,8 @@ forward:  A -> R1 -> R3 -> R5 -> R6 -> B        return: B -> R6 -> R4 -> R2 -> R
   (the fallback path already runs at link rate). R1-R2 fails at 50 s: ~3 s stall (52 s sample +14 KB),
   resumes via R3-R5 at 54-56 s; restore at 62 s. Transfer ends ~98 s, BytesReceived = 188743680
   (180 MiB), full file received; routing snapshots in `olsr-routes.txt`, 166 lost packets (TCP retransmitted).
+  Snapshots (R1 route to LAN B, `olsr-routes.txt`): via R2 (2-hop path) at 16, 40, 74 s; via R3 (3-hop
+  fallback R1-R3-R5-R4) at 28 s and 58 s, as expected.
 - `--fail1=24`: the transfer has run 4 s longer when the first failure hits; one fully stalled 2 s
   sample (26 s), same recovery, same end time and nearly identical loss (167 vs 166).
 
