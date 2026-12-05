@@ -71,6 +71,11 @@ Ipv4GlobalRouting with per-interface metrics (not real OSPF); routes are recompu
 `Ipv4GlobalRoutingHelper::RecomputeRoutingTables()` right after the interface goes down/up.
 - Costs: fast = 4 x 2 = 8, slow = 3 x 9 = 27 -> fast path first. At 14 s R1 routes LAN B via R3
   (10.54.13.2), at 25 s via R2 (10.54.12.2, slow path), at 55 s via R3 again (`ospf-routes.txt`).
+- Evidence of recomputation: `results/ospf-metric2/ospf-routes.txt` holds every router's table at
+  t = 14, 25 and 55 s (`results/ospf-metric8/ospf-routes.txt` for the metric-8 run). R1's entry for LAN B
+  (10.54.7.0/24) is `10.54.13.2` (via R3, fast) at 14 s, `10.54.12.2` (via R2, slow) at 25 s and
+  `10.54.13.2` again at 55 s. The console shows both `RecomputeRoutingTables()` calls (18 s, 43 s).
+  Quick check: `grep -n "10.54.7.0" results/ospf-metric2/ospf-routes.txt`.
 - Metric 2: ~6.26 MB / 2 s (~25 Mbps, limited by the single TCP flow / 60 Mbps links) before failure,
   ~4.8 MB / 2 s (the slow 20 Mbps path) during, back after 43 s; BytesReceived = 314572800 (300 MiB),
   loss 0.006 %, average delay 22.8 ms.
