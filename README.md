@@ -32,7 +32,11 @@ Both transfers finish with zero loss. The 64 MiB file arrives in full (BytesRece
 
 The per-link counters in `console.txt` show the data crossing R1->R3, R3->R5 and R5->R6 (46349 packets on each in the 64 MiB run), while the ACKs cross R6->R4, R4->R2 and R2->R1 (23176 on each). The two directions differ because every router forwards on the destination address alone. Host B's subnet is reached through the R1-R3-R5-R6 chain and Host A's through R6-R4-R2-R1, exactly as the static route table says. IP never asks the return path to mirror the forward one. FlowMonitor reports 0% loss on both flows. Nothing was dropped.
 
-`q2c-topology.drawio` draws the labelled topology (open it in diagrams.net and export a PNG). A text version:
+The labelled topology is `q2c-topology.png` (editable source: `q2c-topology.drawio`):
+
+![Question (a) topology](q2c-topology.png)
+
+A text version:
 
 ```
 LAN A 10.22.1.0/24 (CSMA 80 Mbps, 8 us)            LAN B 10.22.6.0/24 (CSMA 80 Mbps, 8 us)
