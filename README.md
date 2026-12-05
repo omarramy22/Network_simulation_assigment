@@ -1,4 +1,4 @@
-# CSCE 3312 Network Simulation Assignment (ns-3.42)
+# Network Simulation Assignment (ns-3.42)
 
 Everything here was built and run on ns-3.42, the release the course manual describes, inside Ubuntu 26.04 on WSL2 with g++ 15.2 and a Release build. Every output file mentioned below sits in `results/`, and `run_all.sh` regenerates the lot. The `./ns3` wrapper in 3.42 crashes on Python 3.14, so the build went through cmake and ninja directly. On an older Python, `./ns3 run "scratch/<name> <args>"` does the same job.
 
