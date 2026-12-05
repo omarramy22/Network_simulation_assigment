@@ -22,6 +22,7 @@ NS_LOG_COMPONENT_DEFINE("Part3Olsr");
 
 static Ptr<PacketSink> g_sink;
 static uint64_t g_prev = 0;
+static uint64_t g_max = 0;
 
 static void
 Progress()
@@ -30,9 +31,13 @@ Progress()
     std::cout << std::fixed << std::setprecision(1) << "t=" << std::setw(6)
               << Simulator::Now().GetSeconds() << " s  received=" << std::setw(10) << now
               << " B  (+" << (now - g_prev) << " B in last 2 s)"
-              << (now == g_prev ? "   <-- STALLED" : "") << "\n";
+              << (now == g_prev ? (now == g_max ? "   <-- transfer complete" : "   <-- STALLED") : "") << "\n";
+    bool done = (now == g_prev && now == g_max); // print "complete" once, then stop
     g_prev = now;
-    Simulator::Schedule(Seconds(2), &Progress);
+    if (!done)
+    {
+        Simulator::Schedule(Seconds(2), &Progress);
+    }
 }
 
 // Two-way failure: drop everything received on both ends of the link.
@@ -85,6 +90,7 @@ main(int argc, char* argv[])
     cmd.AddValue("pcap", "Write PCAPs on both LANs", pcap);
     cmd.Parse(argc, argv);
     uint64_t maxBytes = uint64_t(maxMiB) * 1024 * 1024;
+    g_max = maxBytes;
 
     Config::SetDefault("ns3::TcpSocket::SegmentSize", UintegerValue(1448));
 

@@ -50,27 +50,7 @@ t=  90.0 s  received= 175850912 B  (+4818944 B in last 2 s)
 t=  92.0 s  received= 180671304 B  (+4820392 B in last 2 s)
 t=  94.0 s  received= 185490248 B  (+4818944 B in last 2 s)
 t=  96.0 s  received= 188743680 B  (+3253432 B in last 2 s)
-t=  98.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 100.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 102.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 104.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 106.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 108.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 110.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 112.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 114.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 116.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 118.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 120.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 122.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 124.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 126.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 128.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 130.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 132.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 134.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 136.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
-t= 138.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- STALLED
+t=  98.0 s  received= 188743680 B  (+0 B in last 2 s)   <-- transfer complete
 
 === FlowMonitor ===
 Flow 1 10.33.1.2:49153 -> 10.33.4.2:9
@@ -82,4 +62,3 @@ Flow 2 10.33.4.2:9 -> 10.33.1.2:49153
 TOTAL txPackets=195959 rxPackets=195792 txBytes=199285516 rxBytes=199065416 lost=167
 
 BytesReceived = 188743680 (expected 188743680 = 180 MiB) -> FULL FILE RECEIVED
-wall 6.42s
