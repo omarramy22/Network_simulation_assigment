@@ -16,4 +16,3 @@ PING 10.44.7.20 - 96 bytes of data; 124 bytes including ICMP and IPv4 headers.
 --- 10.44.7.20 ping statistics ---
 13 packets transmitted, 13 received, 0% packet loss, time 10000ms
 rtt min/avg/max/mdev = 0/1.077/14/3.883 ms
-wall 0.03s

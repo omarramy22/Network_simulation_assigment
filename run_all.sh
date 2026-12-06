@@ -5,7 +5,7 @@ O="/mnt/c/AUC/Fall 26/Networks/Assigment/results"
 mkdir -p "$O"; cd "$O"
 r(){ n=$1; shift; mkdir -p $n; (cd $n; /usr/bin/time -f "wall %es" $B-$1 "${@:2}" > console.txt 2>&1; tail -1 console.txt >/dev/null); }
 r lan-ping-72 lan-ping --payload=72 --pcap=1
-r lan-ping-96 lan-ping --payload=96
+r lan-ping-96 lan-ping --payload=96 --pcap=1
 r q2c-64 q2c --maxMiB=64
 r q2c-48 q2c --maxMiB=48
 r olsr-baseline part3_olsr
