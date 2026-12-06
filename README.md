@@ -26,9 +26,10 @@ Repository: https://github.com/omarramy22/Network_simulation_assigment
 | (a) static routing | https://github.com/omarramy22/Network_simulation_assigment/blob/main/scratch/q2c.cc |
 | (b) OLSR | https://github.com/omarramy22/Network_simulation_assigment/blob/main/scratch/part3_olsr.cc |
 | (c) OSPF-like | https://github.com/omarramy22/Network_simulation_assigment/blob/main/scratch/q4_ospf_failure.cc |
+| (c) companion (Ideone) | https://github.com/omarramy22/Network_simulation_assigment/blob/main/scratch/q4_dijkstra_ideone.cc |
 | (d) ARP/fragmentation | https://github.com/omarramy22/Network_simulation_assigment/blob/main/scratch/finalquestion.cc |
 
-Question (c) also has the Ideone link the assignment asks for: https://ideone.com/4z20vQ. Ideone has no ns-3, so that page shows the source and a compile error on the ns3 headers. The program builds and runs under ns-3.42, and its output is in `results/ospf-metric2` and `results/ospf-metric8`.
+Question (c) also has the Ideone link the assignment asks for: https://ideone.com/4z20vQ. Ideone has no ns-3, so that page shows the source and a compile error on the ns3 headers. A second Ideone page, https://ideone.com/qrTv1D, runs a plain C++ companion (`scratch/q4_dijkstra_ideone.cc`) that repeats the routing decisions with Dijkstra: the R1 to R7 path and cost at the start, after R3-R5 fails and after it returns, for fast metric 2 and 8. It covers the routing logic only, not TCP throughput or delay. The program builds and runs under ns-3.42, and its output is in `results/ospf-metric2` and `results/ospf-metric8`.
 
 ## Screenshots
 
