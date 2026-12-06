@@ -1,4 +1,3 @@
-// CSCE 3312 - (c) OSPF-like routing (Ipv4GlobalRouting + interface metrics) with a link failure
 // Run: ./ns3 run "scratch/q4_ospf_failure"                 (fast metric 2)
 //      ./ns3 run "scratch/q4_ospf_failure --fastMetric=8 --stop=160"
 #include "ns3/applications-module.h"
@@ -61,14 +60,14 @@ main(int argc, char* argv[])
 
     Config::SetDefault("ns3::TcpSocket::SegmentSize", UintegerValue(1448));
 
-    NodeContainer r; // R1..R7 = Get(0..6)
+    NodeContainer r;
     r.Create(7);
     Ptr<Node> hostA = CreateObject<Node>();
     Ptr<Node> hostB = CreateObject<Node>();
     Ptr<Node> swA = CreateObject<Node>();
     Ptr<Node> swB = CreateObject<Node>();
 
-    InternetStackHelper stack; // default list: static (hosts' default routes) + global
+    InternetStackHelper stack;
     stack.Install(r);
     stack.Install(hostA);
     stack.Install(hostB);
@@ -99,14 +98,14 @@ main(int argc, char* argv[])
     fast.SetDeviceAttribute("DataRate", StringValue("60Mbps"));
     fast.SetChannelAttribute("Delay", StringValue("5ms"));
 
-    uint32_t if35[2] = {0, 0}; // interface indices of the R3-R5 link
+    uint32_t if35[2] = {0, 0};
     auto link = [&](int a, int b, const char* net, bool isFast) {
         NetDeviceContainer d = (isFast ? fast : slow).Install(r.Get(a - 1), r.Get(b - 1));
         Ipv4AddressHelper h;
         h.SetBase(net, "255.255.255.252");
         Ipv4InterfaceContainer ic = h.Assign(d);
         uint32_t m = isFast ? fastMetric : slowMetric;
-        ic.Get(0).first->SetMetric(ic.Get(0).second, m); // per-interface metric, both ends
+        ic.Get(0).first->SetMetric(ic.Get(0).second, m);
         ic.Get(1).first->SetMetric(ic.Get(1).second, m);
         if (a == 3 && b == 5)
         {

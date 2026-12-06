@@ -1,4 +1,3 @@
-// CSCE 3312 - (a) Static routing + TCP file transfer, 2 LANs, 6 routers
 // Run: ./ns3 run "scratch/q2c --maxMiB=64"   (and --maxMiB=48)
 #include "ns3/applications-module.h"
 #include "ns3/bridge-module.h"
@@ -17,7 +16,7 @@ using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE("Q2C");
 
-static std::map<std::string, uint64_t> g_linkBytes; // bytes sent per link direction
+static std::map<std::string, uint64_t> g_linkBytes;
 static std::map<std::string, uint64_t> g_linkPkts;
 static uint64_t g_rx = 0;
 static double g_doneAt = -1;
@@ -75,19 +74,18 @@ main(int argc, char* argv[])
 
     Config::SetDefault("ns3::TcpSocket::SegmentSize", UintegerValue(1448));
 
-    NodeContainer r; // r.Get(0)=R1 ... r.Get(5)=R6
+    NodeContainer r;
     r.Create(6);
     Ptr<Node> hostA = CreateObject<Node>();
     Ptr<Node> hostB = CreateObject<Node>();
     Ptr<Node> swA = CreateObject<Node>();
     Ptr<Node> swB = CreateObject<Node>();
 
-    InternetStackHelper stack; // static routing only (no routing helper changes needed)
+    InternetStackHelper stack;
     stack.Install(r);
     stack.Install(hostA);
     stack.Install(hostB);
 
-    // ---- LANs: CSMA 80 Mbps / 8 us, joined by a bridge ----
     CsmaHelper csma;
     csma.SetChannelAttribute("DataRate", DataRateValue(DataRate("80Mbps")));
     csma.SetChannelAttribute("Delay", TimeValue(MicroSeconds(8)));
@@ -102,21 +100,20 @@ main(int argc, char* argv[])
         }
         bridge.Install(sw, ports);
         Ipv4AddressHelper a;
-        a.SetBase(net, "255.255.255.0"); // router .1, host .2
+        a.SetBase(net, "255.255.255.0");
         a.Assign(ends);
     };
     makeLan(swA, r.Get(0), hostA, "10.22.1.0");
     makeLan(swB, r.Get(5), hostB, "10.22.6.0");
 
-    // ---- Core: P2P 30 Mbps / 4 ms ----
     PointToPointHelper pp;
     pp.SetDeviceAttribute("DataRate", StringValue("30Mbps"));
     pp.SetChannelAttribute("Delay", StringValue("4ms"));
-    std::map<std::pair<int, int>, Ipv4Address> adr; // adr[{a,b}] = address of a on link a-b
+    std::map<std::pair<int, int>, Ipv4Address> adr;
     auto link = [&](int a, int b, const char* net) {
         NetDeviceContainer d = pp.Install(r.Get(a - 1), r.Get(b - 1));
         Ipv4AddressHelper h;
-        h.SetBase(net, "255.255.255.252"); // lower-numbered router gets .1
+        h.SetBase(net, "255.255.255.252");
         Ipv4InterfaceContainer i = h.Assign(d);
         adr[{a, b}] = i.GetAddress(0);
         adr[{b, a}] = i.GetAddress(1);
@@ -136,21 +133,17 @@ main(int argc, char* argv[])
     link(4, 6, "10.22.46.0");
     link(5, 6, "10.22.56.0");
 
-    // ---- Manual static routes ----
     const char* A = "10.22.1.0";
     const char* B = "10.22.6.0";
     const char* M = "255.255.255.0";
     AddRoute(hostA, "0.0.0.0", "0.0.0.0", Ipv4Address("10.22.1.1"));
     AddRoute(hostB, "0.0.0.0", "0.0.0.0", Ipv4Address("10.22.6.1"));
-    // forward path R1 -> R3 -> R5 -> R6
     AddRoute(r.Get(0), B, M, adr[{3, 1}]);
     AddRoute(r.Get(2), B, M, adr[{5, 3}]);
     AddRoute(r.Get(4), B, M, adr[{6, 5}]);
-    // return path R6 -> R4 -> R2 -> R1
     AddRoute(r.Get(5), A, M, adr[{4, 6}]);
     AddRoute(r.Get(3), A, M, adr[{2, 4}]);
     AddRoute(r.Get(1), A, M, adr[{1, 2}]);
-    // remaining routes from the assignment table
     AddRoute(r.Get(1), B, M, adr[{4, 2}]);
     AddRoute(r.Get(2), A, M, adr[{1, 3}]);
     AddRoute(r.Get(3), B, M, adr[{6, 4}]);
@@ -159,7 +152,6 @@ main(int argc, char* argv[])
     Ptr<OutputStreamWrapper> rt = Create<OutputStreamWrapper>("q2c-routes.txt", std::ios::out);
     Ipv4RoutingHelper::PrintRoutingTableAllAt(Seconds(0.5), rt);
 
-    // ---- Applications ----
     uint16_t port = 9;
     PacketSinkHelper sinkH("ns3::TcpSocketFactory",
                            InetSocketAddress(Ipv4Address::GetAny(), port));

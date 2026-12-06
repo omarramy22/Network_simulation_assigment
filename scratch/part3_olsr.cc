@@ -1,4 +1,3 @@
-﻿// CSCE 3312 - (b) OLSR dynamic routing with two link failures
 // Run: ./ns3 run "scratch/part3_olsr"                 (baseline, first failure at 20 s)
 //      ./ns3 run "scratch/part3_olsr --fail1=24"      (delayed first failure)
 #include "ns3/applications-module.h"
@@ -32,7 +31,7 @@ Progress()
               << Simulator::Now().GetSeconds() << " s  received=" << std::setw(10) << now
               << " B  (+" << (now - g_prev) << " B in last 2 s)"
               << (now == g_prev ? (now == g_max ? "   <-- transfer complete" : "   <-- STALLED") : "") << "\n";
-    bool done = (now == g_prev && now == g_max); // print "complete" once, then stop
+    bool done = (now == g_prev && now == g_max);
     g_prev = now;
     if (!done)
     {
@@ -40,7 +39,6 @@ Progress()
     }
 }
 
-// Two-way failure: drop everything received on both ends of the link.
 struct Failure
 {
     Ptr<RateErrorModel> a, b;
@@ -94,14 +92,13 @@ main(int argc, char* argv[])
 
     Config::SetDefault("ns3::TcpSocket::SegmentSize", UintegerValue(1448));
 
-    NodeContainer r; // R1..R5 = Get(0..4)
+    NodeContainer r;
     r.Create(5);
     Ptr<Node> hostA = CreateObject<Node>();
     Ptr<Node> hostB = CreateObject<Node>();
     Ptr<Node> swA = CreateObject<Node>();
     Ptr<Node> swB = CreateObject<Node>();
 
-    // Routers: OLSR (priority 10) on top of a static table that stays empty. Hosts: plain stack.
     // Faster OLSR timers (defaults: Hello 2 s, TC 5 s, HNA 5 s) so the LAN routes exist before the
     // first TCP SYN retry (4.2 s); TCP itself stays at its defaults.
     OlsrHelper olsrH;
@@ -155,7 +152,6 @@ main(int argc, char* argv[])
     link(3, 5, "10.33.35.0");
     link(4, 5, "10.33.45.0");
 
-    // OLSR runs only on the core links; each LAN is announced to the mesh with an HNA entry.
     for (int idx = 0; idx < 2; ++idx)
     {
         Ptr<Node> router = r.Get(idx == 0 ? 0 : 3);
@@ -175,14 +171,12 @@ main(int argc, char* argv[])
                                          Ipv4Mask("255.255.255.0"));
     }
 
-    // Hosts: default route towards their local router
     Ipv4StaticRoutingHelper sh;
     sh.GetStaticRouting(hostA->GetObject<Ipv4>())
         ->SetDefaultRoute(Ipv4Address("10.33.1.1"), 1);
     sh.GetStaticRouting(hostB->GetObject<Ipv4>())
         ->SetDefaultRoute(Ipv4Address("10.33.4.1"), 1);
 
-    // Applications
     uint16_t port = 9;
     PacketSinkHelper sinkH("ns3::TcpSocketFactory",
                            InetSocketAddress(Ipv4Address::GetAny(), port));
@@ -199,7 +193,6 @@ main(int argc, char* argv[])
     src.Start(Seconds(1.2));
     src.Stop(Seconds(stop));
 
-    // Failures
     Failure f24 = MakeFailure(l24);
     Failure f12 = MakeFailure(l12);
     Simulator::Schedule(Seconds(fail1), &SetLink, f24, true, std::string("R2-R4"));
@@ -207,7 +200,6 @@ main(int argc, char* argv[])
     Simulator::Schedule(Seconds(fail2), &SetLink, f12, true, std::string("R1-R2"));
     Simulator::Schedule(Seconds(restore2), &SetLink, f12, false, std::string("R1-R2"));
 
-    // OLSR routing tables to a file
     Ptr<OutputStreamWrapper> rt = Create<OutputStreamWrapper>("olsr-routes.txt", std::ios::out);
     for (double t : {16.0, 28.0, 40.0, 58.0, 74.0})
     {

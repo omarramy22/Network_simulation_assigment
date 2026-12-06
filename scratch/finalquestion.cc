@@ -1,4 +1,3 @@
-// CSCE 3312 - (d) ARP and IP fragmentation trace audit
 // Run: ./ns3 run "scratch/finalquestion --size=3000"  and  ./ns3 run "scratch/finalquestion --size=600"
 #include "ns3/applications-module.h"
 #include "ns3/bridge-module.h"
@@ -15,7 +14,6 @@ using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE("FinalQuestion");
 
-// NS_LOG is compiled out of optimized builds, so print the events from trace sources.
 static void
 Show(std::string what, Ptr<const Packet> p)
 {
@@ -56,10 +54,10 @@ main(int argc, char* argv[])
     // A 3000-byte datagram becomes 5 fragments at R3; while ARP for Host B is pending ns-3 keeps
     // only 3 packets, so with the default the first datagram never reassembles. Enlarge the queue.
     Config::SetDefault("ns3::ArpCache::PendingQueueSize", UintegerValue(arpQueue));
-    std::string tag = "fq" + std::to_string(size) + (arpQueue == 3 ? "q3" : ""); // trace file prefix
+    std::string tag = "fq" + std::to_string(size) + (arpQueue == 3 ? "q3" : "");
 
 
-    NodeContainer r; // R1,R2,R3
+    NodeContainer r;
     r.Create(3);
     Ptr<Node> hostA = CreateObject<Node>();
     Ptr<Node> hostB = CreateObject<Node>();
@@ -71,7 +69,6 @@ main(int argc, char* argv[])
     stack.Install(hostA);
     stack.Install(hostB);
 
-    // LANs: CSMA 100 Mbps, MTU 4000
     CsmaHelper csma;
     csma.SetChannelAttribute("DataRate", DataRateValue(DataRate("100Mbps")));
     csma.SetDeviceAttribute("Mtu", UintegerValue(4000));
@@ -86,13 +83,12 @@ main(int argc, char* argv[])
         }
         bridge.Install(sw, ports);
         Ipv4AddressHelper a;
-        a.SetBase(net, "255.255.255.0"); // router .1, host .2
+        a.SetBase(net, "255.255.255.0");
         a.Assign(ends);
     };
     makeLan(swA, r.Get(0), hostA, "10.66.1.0");
     makeLan(swB, r.Get(2), hostB, "10.66.3.0");
 
-    // Core: P2P 50 Mbps; MTU 1400 (R1-R2) and 900 (R2-R3)
     PointToPointHelper core1, core2;
     core1.SetDeviceAttribute("DataRate", StringValue("50Mbps"));
     core1.SetDeviceAttribute("Mtu", UintegerValue(1400));
@@ -103,10 +99,9 @@ main(int argc, char* argv[])
     h2.SetBase("10.66.23.0", "255.255.255.252");
     NetDeviceContainer d12 = core1.Install(r.Get(0), r.Get(1));
     NetDeviceContainer d23 = core2.Install(r.Get(1), r.Get(2));
-    h1.Assign(d12); // R1=.1 R2=.2
-    h2.Assign(d23); // R2=.1 R3=.2
+    h1.Assign(d12);
+    h2.Assign(d23);
 
-    // Static routes
     const char* M = "255.255.255.0";
     AddRoute(hostA, "0.0.0.0", "0.0.0.0", Ipv4Address("10.66.1.1"));
     AddRoute(r.Get(0), "10.66.3.0", M, Ipv4Address("10.66.12.2"));
@@ -119,7 +114,6 @@ main(int argc, char* argv[])
         Create<OutputStreamWrapper>(tag + "-routes.txt", std::ios::out);
     Ipv4RoutingHelper::PrintRoutingTableAllAt(Seconds(1.5), rt);
 
-    // Applications
     UdpEchoServerHelper server(9);
     ApplicationContainer sa = server.Install(hostB);
     sa.Start(Seconds(1.0));
@@ -136,7 +130,6 @@ main(int argc, char* argv[])
     ca.Get(0)->TraceConnectWithoutContext("Tx", MakeBoundCallback(&Show, std::string("A client sent    ")));
     ca.Get(0)->TraceConnectWithoutContext("Rx", MakeBoundCallback(&Show, std::string("A client received echo")));
 
-    // ASCII + PCAP on both LANs and both core links (promiscuous: every port of each segment)
     AsciiTraceHelper ascii;
     csma.EnableAsciiAll(ascii.CreateFileStream(tag + "-lan.tr"));
     core1.EnableAscii(ascii.CreateFileStream(tag + "-core1.tr"), d12);

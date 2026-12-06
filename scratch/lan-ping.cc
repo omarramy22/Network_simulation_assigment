@@ -1,4 +1,3 @@
-// CSCE 3312 - Starting point: ICMP ping over a CSMA LAN (n0 -- switch -- n1)
 // Run: ./ns3 run "scratch/lan-ping --payload=72 --stop=11"
 #include "ns3/applications-module.h"
 #include "ns3/bridge-module.h"
@@ -12,7 +11,6 @@ using namespace ns3;
 
 NS_LOG_COMPONENT_DEFINE("LanPing");
 
-// Put a host on the switch via its own CSMA segment; returns the host-side device.
 static Ptr<NetDevice>
 Attach(CsmaHelper& csma, Ptr<Node> host, Ptr<Node> sw, NetDeviceContainer& ports)
 {
@@ -67,7 +65,7 @@ main(int argc, char* argv[])
     PingHelper ping(Ipv4Address("10.44.7.20"), Ipv4Address("10.44.7.10"));
     ping.SetAttribute("Interval", TimeValue(Seconds(0.8)));
     ping.SetAttribute("Size", UintegerValue(payload));
-    ping.SetAttribute("Count", UintegerValue(0)); // unlimited until stop time
+    ping.SetAttribute("Count", UintegerValue(0));
     ping.SetAttribute("VerboseMode", EnumValue(Ping::VERBOSE));
     ApplicationContainer app = ping.Install(hosts.Get(0));
     app.Start(Seconds(1.0));
