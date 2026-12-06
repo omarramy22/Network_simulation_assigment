@@ -16,6 +16,20 @@ LD_LIBRARY_PATH=build/lib build/scratch/ns3.42-<name> <args>
 | (c) OSPF-like | `scratch/q4_ospf_failure.cc` | default (fast metric 2), `--fastMetric=8 --stop=160` (`ospf-metric2`, `ospf-metric8`) |
 | (d) ARP/fragmentation | `scratch/finalquestion.cc` | `--size=3000`, `--size=600` (`fq-3000`, `fq-600`) |
 
+## Source links
+
+Repository: https://github.com/omarramy22/Network_simulation_assigment
+
+| Question | GitHub |
+|---|---|
+| Ping LAN | https://github.com/omarramy22/Network_simulation_assigment/blob/main/scratch/lan-ping.cc |
+| (a) static routing | https://github.com/omarramy22/Network_simulation_assigment/blob/main/scratch/q2c.cc |
+| (b) OLSR | https://github.com/omarramy22/Network_simulation_assigment/blob/main/scratch/part3_olsr.cc |
+| (c) OSPF-like | https://github.com/omarramy22/Network_simulation_assigment/blob/main/scratch/q4_ospf_failure.cc |
+| (d) ARP/fragmentation | https://github.com/omarramy22/Network_simulation_assigment/blob/main/scratch/finalquestion.cc |
+
+Question (c) also has the Ideone link the assignment asks for: https://ideone.com/4z20vQ. Ideone has no ns-3, so that page shows the source and a compile error on the ns3 headers. The program builds and runs under ns-3.42, and its output is in `results/ospf-metric2` and `results/ospf-metric8`.
+
 ## Screenshots
 
 Terminal screenshots live in `screenshots/`: ping at 72 and 96 bytes with the Ping log lines, (a) at 64 and 48 MiB, (b) baseline and `--fail1=24`, (c) at metric 2 and 8, and (d) at 3000 and 600 bytes. Plain ping screenshots without log lines are in `results/lan-ping-72` and `results/lan-ping-96`.
